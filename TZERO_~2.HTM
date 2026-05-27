@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>tZERO Secondary Token Launch · Prime Ledger</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy-950: #0A1830;
+    --navy-900: #112744;
+    --navy-800: #1A3559;
+    --navy-700: #1F4E78;
+    --navy-600: #2C6BA0;
+    --navy-300: #9DC3E6;
+    --navy-100: #E8F0FA;
+    --navy-50:  #F4F8FC;
+    --gold:    #D4A017;
+    --gold-dark: #8C6A0E;
+    --gold-light: #FBF1D2;
+    --emerald: #2D7A4F;
+    --emerald-light: #E3F2EA;
+    --coral: #D64545;
+    --coral-light: #FCE8E8;
+    --orange: #ED7D31;
+    --ink-900: #0E1830;
+    --ink-700: #2A3854;
+    --ink-500: #5B6B85;
+    --ink-300: #A6B1C4;
+    --line: #E6ECF3;
+    --line-strong: #D2DBE6;
+    --bg: radial-gradient(1200px 600px at 80% -100px, #DCE7F4 0%, transparent 70%),
+          radial-gradient(900px 500px at -100px 100%, #E8F0FA 0%, transparent 70%),
+          linear-gradient(180deg, #FAFCFE 0%, #F2F6FB 100%);
+    --shadow-sm: 0 1px 2px rgba(15,30,60,.06), 0 1px 1px rgba(15,30,60,.04);
+    --shadow-md: 0 4px 12px rgba(15,30,60,.06), 0 2px 4px rgba(15,30,60,.04);
+    --shadow-lg: 0 20px 50px rgba(15,30,60,.10), 0 8px 16px rgba(15,30,60,.06);
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 20px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', -apple-system, system-ui, sans-serif;
+    color: var(--ink-900);
+    background: var(--bg);
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.55;
+    font-size: 15px;
+    min-height: 100vh;
+  }
+  .container { max-width: 1280px; margin: 0 auto; padding: 32px 32px 80px; }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    padding: 48px 48px 40px;
+    background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-700) 55%, var(--navy-600) 100%);
+    border-radius: var(--radius-lg);
+    color: #fff;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    margin-bottom: 24px;
+  }
+  .hero::before {
+    content:''; position:absolute; right:-120px; top:-120px;
+    width:420px; height:420px;
+    background: radial-gradient(circle, rgba(212,160,23,0.25) 0%, transparent 60%);
+    pointer-events:none;
+  }
+  .hero::after {
+    content:''; position:absolute; left:-140px; bottom:-140px;
+    width:380px; height:380px;
+    background: radial-gradient(circle, rgba(45,122,79,0.22) 0%, transparent 60%);
+    pointer-events:none;
+  }
+  .hero-eyebrow {
+    display:inline-block;
+    font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--navy-300); font-weight: 600;
+    padding: 6px 14px; background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 999px; margin-bottom: 18px;
+    position: relative; z-index: 1;
+  }
+  .hero h1 {
+    font-size: 38px; line-height: 1.1; font-weight: 800;
+    margin: 0 0 12px; letter-spacing: -0.02em;
+    position: relative; z-index: 1;
+    max-width: 800px;
+  }
+  .hero h1 .accent { color: var(--gold); }
+  .hero p.lede {
+    font-size: 17px; color: rgba(255,255,255,0.85);
+    max-width: 720px; margin: 0 0 32px;
+    position: relative; z-index: 1; font-weight: 300;
+  }
+  .stat-grid {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px;
+    position: relative; z-index: 1;
+  }
+  .stat-tile {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: var(--radius-md);
+    padding: 18px;
+    backdrop-filter: blur(8px);
+  }
+  .stat-tile .num {
+    font-size: 32px; font-weight: 700; letter-spacing: -0.02em;
+    line-height: 1; display: block;
+  }
+  .stat-tile .num .unit { font-size: 16px; color: var(--navy-300); font-weight: 500; margin-left: 4px; }
+  .stat-tile .label {
+    font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--navy-300); margin-top: 8px; display: block; font-weight: 500;
+  }
+  .stat-tile.gold .num { color: var(--gold); }
+  .stat-tile.emerald .num { color: #5DBC85; }
+
+  section { margin-top: 28px; }
+  .section-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 16px;
+  }
+  .section-header h2 {
+    font-size: 13px; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--ink-500); font-weight: 600; margin: 0;
+  }
+  .section-header h2 .num {
+    display: inline-block; background: var(--navy-700); color: #fff;
+    border-radius: 6px; padding: 2px 8px; font-size: 11px; margin-right: 8px;
+    letter-spacing: 0.05em;
+  }
+
+  .card {
+    background: rgba(255,255,255,0.95);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    backdrop-filter: blur(10px);
+  }
+
+  /* Gantt */
+  .gantt-card { padding: 32px; }
+  .gantt-card h3 {
+    margin: 0 0 4px; font-size: 22px; font-weight: 700; letter-spacing: -0.01em;
+    color: var(--navy-900);
+  }
+  .gantt-card .gantt-sub { color: var(--ink-500); margin: 0 0 22px; font-size: 14px; }
+  .gantt-legend {
+    display: flex; flex-wrap: wrap; gap: 18px; margin-bottom: 20px;
+    padding: 14px 18px; background: var(--navy-50); border-radius: var(--radius-md);
+    border: 1px solid var(--line);
+  }
+  .legend-item { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-700); }
+  .legend-swatch { width: 18px; height: 12px; border-radius: 3px; display: inline-block; }
+  .swatch-crit { background: var(--navy-700); }
+  .swatch-std { background: var(--navy-300); }
+  .swatch-opt { background: var(--orange); opacity: 0.78; border: 1.5px dashed #7E3F12; }
+  .legend-diamond { width: 12px; height: 12px; background: var(--gold); transform: rotate(45deg); border: 1px solid var(--gold-dark); }
+  .legend-star { color: var(--emerald); font-size: 18px; line-height: 1; }
+
+  svg.gantt { width: 100%; height: auto; display: block; }
+  svg.gantt .row { cursor: pointer; transition: opacity 0.15s; }
+  svg.gantt .row:hover .row-hit { fill: rgba(31,78,120,0.05) !important; }
+  svg.gantt .row:hover .bar { filter: brightness(1.08) drop-shadow(0 2px 4px rgba(31,78,120,0.25)); }
+
+  /* Phase cards */
+  .phases-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  .phase-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 20px 22px;
+    transition: all 0.2s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+  .phase-card::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+    background: var(--navy-700);
+  }
+  .phase-card.gate::before { background: var(--gold); }
+  .phase-card.launch::before { background: var(--emerald); }
+  .phase-card.optional::before { background: var(--orange); }
+  .phase-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--navy-600);
+  }
+  .phase-num {
+    display: inline-flex; align-items: center; justify-content: center;
+    height: 22px; padding: 0 10px;
+    background: var(--navy-50); color: var(--navy-700);
+    border-radius: 6px; font-weight: 700; font-size: 10.5px;
+    letter-spacing: 0.08em;
+    margin-bottom: 12px;
+  }
+  .phase-card h4 {
+    margin: 0 0 8px; font-size: 16px; font-weight: 700;
+    color: var(--navy-900); line-height: 1.3;
+  }
+  .phase-meta {
+    display: flex; gap: 8px; margin-top: 12px;
+    font-size: 12px; color: var(--ink-500);
+  }
+  .phase-meta .chip {
+    background: var(--navy-50); padding: 3px 9px; border-radius: 999px;
+    font-weight: 500; color: var(--navy-700);
+  }
+  .phase-gate {
+    font-size: 12px; color: var(--ink-500); margin-top: 12px;
+    padding-top: 12px; border-top: 1px solid var(--line);
+    line-height: 1.5;
+  }
+  .phase-gate strong { color: var(--gold-dark); font-weight: 600; }
+
+  /* Insights */
+  .insights {
+    display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 16px;
+  }
+  .insight-card {
+    background: #fff; border: 1px solid var(--line);
+    border-radius: var(--radius-md); padding: 24px 26px;
+    box-shadow: var(--shadow-sm);
+  }
+  .insight-card.critical {
+    background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-700) 100%);
+    color: #fff; border: none;
+  }
+  .insight-card.risks { border-left: 4px solid var(--coral); }
+  .insight-card.levers { border-left: 4px solid var(--emerald); }
+  .insight-card h3 {
+    margin: 0 0 14px; font-size: 11px; letter-spacing: 0.15em;
+    text-transform: uppercase; font-weight: 700;
+    color: var(--ink-500);
+  }
+  .insight-card.critical h3 { color: var(--gold); }
+  .insight-card.risks h3 { color: var(--coral); }
+  .insight-card.levers h3 { color: var(--emerald); }
+  .insight-card .lead {
+    font-size: 16px; font-weight: 600; line-height: 1.4;
+    margin: 0 0 14px;
+  }
+  .insight-card.critical .lead { color: #fff; font-size: 18px; }
+  .path-chain {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px; line-height: 1.85;
+    color: rgba(255,255,255,0.92);
+    padding: 14px 16px;
+    background: rgba(0,0,0,0.18);
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.08);
+    word-break: break-word;
+  }
+  .path-chain .arrow { color: var(--gold); margin: 0 4px; font-weight: 700; }
+  .insight-list { list-style: none; padding: 0; margin: 0; }
+  .insight-list li {
+    padding: 10px 0; border-top: 1px solid var(--line);
+    font-size: 13px; line-height: 1.5; color: var(--ink-700);
+  }
+  .insight-list li:first-child { border-top: none; padding-top: 4px; }
+  .insight-list strong { color: var(--navy-900); font-weight: 600; }
+
+  /* Fees */
+  .fees-card { padding: 28px 32px; }
+  .fees-card h3 { margin: 0 0 4px; font-size: 20px; font-weight: 700; color: var(--navy-900); }
+  .fees-card .fees-sub { color: var(--ink-500); font-size: 13px; margin: 0 0 22px; }
+  .fees-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .fee-cell {
+    padding: 16px 18px;
+    background: linear-gradient(135deg, #fff 0%, var(--navy-50) 100%);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--line);
+  }
+  .fee-cell .fee-label {
+    font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--ink-500); font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .fee-cell .fee-amt {
+    font-size: 18px; font-weight: 700; color: var(--navy-900);
+    letter-spacing: -0.01em;
+  }
+  .fee-cell .fee-note { font-size: 11px; color: var(--ink-500); margin-top: 4px; }
+
+  /* Drawer */
+  .drawer-backdrop {
+    position: fixed; inset: 0; background: rgba(10,24,48,0.55);
+    backdrop-filter: blur(4px);
+    z-index: 50; opacity: 0; pointer-events: none;
+    transition: opacity 0.22s;
+  }
+  .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+  .drawer {
+    position: fixed; top: 0; right: 0; bottom: 0; width: min(680px, 92vw);
+    background: #fff; z-index: 51; box-shadow: -20px 0 60px rgba(10,24,48,0.18);
+    transform: translateX(100%); transition: transform 0.25s cubic-bezier(0.22,1,0.36,1);
+    overflow-y: auto;
+  }
+  .drawer.open { transform: translateX(0); }
+  .drawer-header {
+    padding: 28px 36px 22px;
+    background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-700) 100%);
+    color: #fff;
+    position: sticky; top: 0; z-index: 1;
+  }
+  .drawer-eyebrow {
+    font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--gold); font-weight: 600;
+  }
+  .drawer-header h2 { margin: 4px 0 8px; font-size: 24px; font-weight: 700; letter-spacing: -0.01em; }
+  .drawer-header .gate-line {
+    font-size: 13px; color: rgba(255,255,255,0.92);
+    padding: 10px 14px; background: rgba(255,255,255,0.08);
+    border-radius: 8px; border: 1px solid rgba(255,255,255,0.12);
+    margin-top: 14px; line-height: 1.5;
+  }
+  .drawer-close {
+    position: absolute; top: 22px; right: 24px;
+    width: 36px; height: 36px; border-radius: 50%;
+    background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.18);
+    color: #fff; font-size: 22px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.15s;
+    line-height: 1;
+  }
+  .drawer-close:hover { background: rgba(255,255,255,0.2); }
+  .drawer-body { padding: 28px 36px 60px; }
+  .task-item { padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .task-item:last-child { border-bottom: none; }
+  .task-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .task-id {
+    font-family: 'JetBrains Mono', monospace;
+    background: var(--navy-50); color: var(--navy-700);
+    padding: 2px 8px; border-radius: 5px; font-size: 12px; font-weight: 600;
+  }
+  .task-title { font-size: 15px; font-weight: 600; color: var(--navy-900); margin: 0; flex: 1; }
+  .task-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; font-size: 12px; }
+  .task-meta .meta-item {
+    background: var(--navy-50); color: var(--navy-700);
+    padding: 4px 10px; border-radius: 999px; font-weight: 500;
+  }
+  .task-meta .meta-item.cost { background: var(--gold-light); color: var(--gold-dark); }
+  .task-meta .meta-item.dur { background: var(--emerald-light); color: var(--emerald); }
+  .task-sub {
+    list-style: none; padding: 12px 0 0 0; margin: 0;
+    font-size: 13px; color: var(--ink-700); line-height: 1.55;
+  }
+  .task-sub li { padding: 4px 0 4px 22px; position: relative; }
+  .task-sub li::before {
+    content: ''; position: absolute; left: 6px; top: 11px;
+    width: 6px; height: 6px; border-radius: 50%; background: var(--navy-300);
+  }
+  .task-artifact { margin-top: 12px; font-size: 12.5px; color: var(--ink-500); line-height: 1.5; }
+  .task-artifact strong { color: var(--ink-700); }
+  .task-notes {
+    margin-top: 12px; font-size: 12.5px;
+    background: var(--gold-light); padding: 10px 14px;
+    border-radius: 8px; border-left: 3px solid var(--gold);
+    color: var(--ink-700); line-height: 1.5;
+  }
+  .task-notes strong { color: var(--gold-dark); }
+
+  /* Tooltip */
+  #tooltip {
+    position: fixed; pointer-events: none; z-index: 60;
+    background: var(--navy-900); color: #fff;
+    padding: 10px 14px; border-radius: 8px;
+    font-size: 12.5px; line-height: 1.5;
+    box-shadow: var(--shadow-lg);
+    max-width: 280px; opacity: 0; transition: opacity 0.12s;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  #tooltip.show { opacity: 1; }
+  #tooltip .tt-title { font-weight: 700; margin-bottom: 4px; color: var(--gold); }
+  #tooltip .tt-meta { color: var(--navy-300); font-size: 11px; margin-top: 4px; }
+
+  footer {
+    margin-top: 40px;
+    padding: 24px 32px;
+    border-top: 1px solid var(--line);
+    font-size: 12px; color: var(--ink-500);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  }
+  footer .src { color: var(--ink-700); font-weight: 500; }
+
+  @media print {
+    body { background: #fff; }
+    .hero { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .insight-card.critical { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .drawer, .drawer-backdrop, #tooltip { display: none; }
+  }
+  @media (max-width: 880px) {
+    .container { padding: 16px; }
+    .hero { padding: 32px 24px; }
+    .hero h1 { font-size: 28px; }
+    .stat-grid { grid-template-columns: repeat(2,1fr); }
+    .insights { grid-template-columns: 1fr; }
+    .fees-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <header class="hero">
+    <span class="hero-eyebrow">Prime Ledger · Standard Operating Procedure · v1.0</span>
+    <h1>tZERO <span class="accent">Secondary Token</span> Launch Process</h1>
+    <p class="lede">An end-to-end, Launchbay-ready playbook for listing a previously issued security on the tZERO ATS. Built directly from tZERO's 2026 Due Diligence Checklist and fee schedules — every phase, owner, gate, and cost is sourced.</p>
+    <div class="stat-grid">
+      <div class="stat-tile"><span class="num">12</span><span class="label">Phases</span></div>
+      <div class="stat-tile"><span class="num">65</span><span class="label">Parent tasks</span></div>
+      <div class="stat-tile"><span class="num">232</span><span class="label">Subtasks</span></div>
+      <div class="stat-tile gold"><span class="num">4</span><span class="label">GO/NO-GO Gates</span></div>
+      <div class="stat-tile emerald"><span class="num">~24<span class="unit">wks</span></span><span class="label">Typical Launch</span></div>
+    </div>
+  </header>
+
+  <section>
+    <div class="section-header"><h2><span class="num">01</span>Critical Path Timeline</h2></div>
+    <div class="card gantt-card">
+      <h3>24-Week Launch Sequence</h3>
+      <p class="gantt-sub">Hover any phase row for task summary. Click for the full breakdown.</p>
+      <div class="gantt-legend">
+        <div class="legend-item"><span class="legend-swatch swatch-crit"></span>Critical-path task</div>
+        <div class="legend-item"><span class="legend-swatch swatch-std"></span>Standard / parallel</div>
+        <div class="legend-item"><span class="legend-swatch swatch-opt"></span>Optional (white-label / TDAS)</div>
+        <div class="legend-item"><span class="legend-diamond"></span>GO/NO-GO Gate</div>
+        <div class="legend-item"><span class="legend-star">★</span>Trading Launch</div>
+      </div>
+      <svg class="gantt" viewBox="0 0 1100 560" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+<defs>
+<linearGradient id="barCrit" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#2C6BA0"/><stop offset="100%" stop-color="#1F4E78"/>
+</linearGradient>
+<linearGradient id="barStd" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#B6D2EC"/><stop offset="100%" stop-color="#9DC3E6"/>
+</linearGradient>
+<linearGradient id="barEmerald" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#3D9968"/><stop offset="100%" stop-color="#2D7A4F"/>
+</linearGradient>
+<linearGradient id="barOpt" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#F39855"/><stop offset="100%" stop-color="#ED7D31"/>
+</linearGradient>
+</defs>
+<line x1="264" y1="55" x2="264" y2="415" stroke="#E6ECF3" stroke-width="1"/>
+<rect x="270" y="55" width="816" height="360" fill="#FCFDFE" stroke="#E6ECF3" stroke-width="1" rx="6"/>
+<text x="338" y="28" font-family="Inter" font-size="9.5" font-weight="700" letter-spacing="0.15em" fill="#A6B1C4" text-anchor="middle">MONTH 1</text>
+<text x="474" y="28" font-family="Inter" font-size="9.5" font-weight="700" letter-spacing="0.15em" fill="#A6B1C4" text-anchor="middle">MONTH 2</text>
+<line x1="406" y1="34" x2="406" y2="44" stroke="#D2DBE6" stroke-width="1"/>
+<text x="610" y="28" font-family="Inter" font-size="9.5" font-weight="700" letter-spacing="0.15em" fill="#A6B1C4" text-anchor="middle">MONTH 3</text>
+<line x1="542" y1="34" x2="542" y2="44" stroke="#D2DBE6" stroke-width="1"/>
+<text x="746" y="28" font-family="Inter" font-size="9.5" font-weight="700" letter-spacing="0.15em" fill="#A6B1C4" text-anchor="middle">MONTH 4</text>
+<line x1="678" y1="34" x2="678" y2="44" stroke="#D2DBE6" stroke-width="1"/>
+<text x="882" y="28" font-family="Inter" font-size="9.5" font-weight="700" letter-spacing="0.15em" fill="#A6B1C4" text-anchor="middle">MONTH 5</text>
+<line x1="814" y1="34" x2="814" y2="44" stroke="#D2DBE6" stroke-width="1"/>
+<text x="1018" y="28" font-family="Inter" font-size="9.5" font-weight="700" letter-spacing="0.15em" fill="#A6B1C4" text-anchor="middle">MONTH 6</text>
+<line x1="950" y1="34" x2="950" y2="44" stroke="#D2DBE6" stroke-width="1"/>
+<text x="287.0" y="48" font-family="Inter" font-size="10" fill="#1F4E78" font-weight="700" text-anchor="middle">W1</text>
+<text x="321.0" y="48" font-family="Inter" font-size="10" fill="#5B6B85" font-weight="500" text-anchor="middle">W2</text>
+<text x="355.0" y="48" font-family="Inter" font-size="10" fill="#5B6B85" font-weight="500" text-anchor="middle">W3</text>
+<text x="389.0" y="48" font-family="Inter" font-size="10" fill="#5B6B85" font-weight="500" text-anchor="middle">W4</text>
+<text x="423.0" y="48" font-family="Inter" font-size="10" fill="#1F4E78" font-weight="700" text-anchor="middle">W5</text>
+<text x="457.0" y="48" font-family="Inter" font-size="10" fill="#5B6B85" font-weight="500" text-anchor="middle">W6</text>
+<text x="491.0" y="48" font-family="Inter" font-size="10" fill="#5B6B85" font-weight="500" text-anchor="middle">W7</text>
+<text x="525.0" y="48" font-family="Inter" font-size="10" fill="#5B6B85" font-weight="500" text-anchor="middle">W8</text>
+<text x="559.0" y="48" font-family="Inter" font-size="10" fill="#1F4E78" font-weight="700" text-anchor="middle">W9</text>
+<text x="593.0" y="48" font-family="Inter" font-size="10" fill="#5B6B85" font-weight="500" text-anchor="middle">W10</text>
+<text x="627.0" y="48" font-family="Inter" font-size="10" fill="#5B6B85" font-weight="500" text-anchor="middle">W11</text>
+<text x="661.0" y="48" font-family="Inter" font-size="10" fill="#5B6B85" font-weight="500" text-anchor="middle">W12</text>
+<text x="695.0" y="48" font-family="Inter" font-size="10" fill="#1F4E78" font-weight="700" text-anchor="middle">W13</text>
+<text x="729.0" y="48" font-family="Inter" font-size="10" fill="#5B6B85" font-weight="500" text-anchor="middle">W14</text>
+<text x="763.0" y="48" font-family="Inter" font-size="10" fill="#5B6B85" font-weight="500" text-anchor="middle">W15</text>
+<text x="797.0" y="48" font-family="Inter" font-size="10" fill="#5B6B85" font-weight="500" text-anchor="middle">W16</text>
+<text x="831.0" y="48" font-family="Inter" font-size="10" fill="#1F4E78" font-weight="700" text-anchor="middle">W17</text>
+<text x="865.0" y="48" font-family="Inter" font-size="10" fill="#5B6B85" font-weight="500" text-anchor="middle">W18</text>
+<text x="899.0" y="48" font-family="Inter" font-size="10" fill="#5B6B85" font-weight="500" text-anchor="middle">W19</text>
+<text x="933.0" y="48" font-family="Inter" font-size="10" fill="#5B6B85" font-weight="500" text-anchor="middle">W20</text>
+<text x="967.0" y="48" font-family="Inter" font-size="10" fill="#1F4E78" font-weight="700" text-anchor="middle">W21</text>
+<text x="1001.0" y="48" font-family="Inter" font-size="10" fill="#5B6B85" font-weight="500" text-anchor="middle">W22</text>
+<text x="1035.0" y="48" font-family="Inter" font-size="10" fill="#5B6B85" font-weight="500" text-anchor="middle">W23</text>
+<text x="1069.0" y="48" font-family="Inter" font-size="10" fill="#5B6B85" font-weight="500" text-anchor="middle">W24</text>
+<line x1="304" y1="55" x2="304" y2="415" stroke="#EEF2F7" stroke-width="0.7"/>
+<line x1="338" y1="55" x2="338" y2="415" stroke="#EEF2F7" stroke-width="0.7"/>
+<line x1="372" y1="55" x2="372" y2="415" stroke="#EEF2F7" stroke-width="0.7"/>
+<line x1="406" y1="55" x2="406" y2="415" stroke="#D2DBE6" stroke-width="1"/>
+<line x1="440" y1="55" x2="440" y2="415" stroke="#EEF2F7" stroke-width="0.7"/>
+<line x1="474" y1="55" x2="474" y2="415" stroke="#EEF2F7" stroke-width="0.7"/>
+<line x1="508" y1="55" x2="508" y2="415" stroke="#EEF2F7" stroke-width="0.7"/>
+<line x1="542" y1="55" x2="542" y2="415" stroke="#D2DBE6" stroke-width="1"/>
+<line x1="576" y1="55" x2="576" y2="415" stroke="#EEF2F7" stroke-width="0.7"/>
+<line x1="610" y1="55" x2="610" y2="415" stroke="#EEF2F7" stroke-width="0.7"/>
+<line x1="644" y1="55" x2="644" y2="415" stroke="#EEF2F7" stroke-width="0.7"/>
+<line x1="678" y1="55" x2="678" y2="415" stroke="#D2DBE6" stroke-width="1"/>
+<line x1="712" y1="55" x2="712" y2="415" stroke="#EEF2F7" stroke-width="0.7"/>
+<line x1="746" y1="55" x2="746" y2="415" stroke="#EEF2F7" stroke-width="0.7"/>
+<line x1="780" y1="55" x2="780" y2="415" stroke="#EEF2F7" stroke-width="0.7"/>
+<line x1="814" y1="55" x2="814" y2="415" stroke="#D2DBE6" stroke-width="1"/>
+<line x1="848" y1="55" x2="848" y2="415" stroke="#EEF2F7" stroke-width="0.7"/>
+<line x1="882" y1="55" x2="882" y2="415" stroke="#EEF2F7" stroke-width="0.7"/>
+<line x1="916" y1="55" x2="916" y2="415" stroke="#EEF2F7" stroke-width="0.7"/>
+<line x1="950" y1="55" x2="950" y2="415" stroke="#D2DBE6" stroke-width="1"/>
+<line x1="984" y1="55" x2="984" y2="415" stroke="#EEF2F7" stroke-width="0.7"/>
+<line x1="1018" y1="55" x2="1018" y2="415" stroke="#EEF2F7" stroke-width="0.7"/>
+<line x1="1052" y1="55" x2="1052" y2="415" stroke="#EEF2F7" stroke-width="0.7"/>
+<rect x="270" y="90" width="816" height="30" fill="#F4F8FC" opacity="0.5"/>
+<rect x="270" y="150" width="816" height="30" fill="#F4F8FC" opacity="0.5"/>
+<rect x="270" y="210" width="816" height="30" fill="#F4F8FC" opacity="0.5"/>
+<rect x="270" y="270" width="816" height="30" fill="#F4F8FC" opacity="0.5"/>
+<rect x="270" y="330" width="816" height="30" fill="#F4F8FC" opacity="0.5"/>
+<rect x="270" y="390" width="816" height="30" fill="#F4F8FC" opacity="0.5"/>
+<g class="row" data-phase="1">
+<rect class="row-hit" x="0" y="60" width="1100" height="30" fill="none" pointer-events="all"/>
+<rect x="14" y="66" width="34" height="18" rx="4" fill="#1F4E78"/>
+<text x="31" y="78" font-family="Inter" font-size="9.5" font-weight="700" fill="#fff" text-anchor="middle">P1</text>
+<text x="56" y="79" font-family="Inter" font-size="11" font-weight="600" fill="#1A3559">Origination & Strategic Fit</text>
+<rect class="bar" x="270" y="68" width="34" height="14" rx="3" fill="url(#barCrit)"/>
+</g>
+<g class="row" data-phase="2">
+<rect class="row-hit" x="0" y="90" width="1100" height="30" fill="none" pointer-events="all"/>
+<rect x="14" y="96" width="34" height="18" rx="4" fill="#1F4E78"/>
+<text x="31" y="108" font-family="Inter" font-size="9.5" font-weight="700" fill="#fff" text-anchor="middle">P2</text>
+<text x="56" y="109" font-family="Inter" font-size="11" font-weight="600" fill="#1A3559">tZERO Engagement & Commercial</text>
+<rect class="bar" x="304" y="98" width="68" height="14" rx="3" fill="url(#barCrit)"/>
+</g>
+<g class="row" data-phase="3">
+<rect class="row-hit" x="0" y="120" width="1100" height="30" fill="none" pointer-events="all"/>
+<rect x="14" y="126" width="34" height="18" rx="4" fill="#1F4E78"/>
+<text x="31" y="138" font-family="Inter" font-size="9.5" font-weight="700" fill="#fff" text-anchor="middle">P3</text>
+<text x="56" y="139" font-family="Inter" font-size="11" font-weight="600" fill="#1A3559">DD Package (24 items)</text>
+<rect class="bar" x="372" y="126" width="136" height="18" rx="3.5" fill="url(#barStd)"/>
+<rect class="bar" x="376" y="129" width="128" height="12" rx="2.5" fill="url(#barCrit)"/>
+</g>
+<g class="row" data-phase="4">
+<rect class="row-hit" x="0" y="150" width="1100" height="30" fill="none" pointer-events="all"/>
+<rect x="14" y="156" width="34" height="18" rx="4" fill="#1F4E78"/>
+<text x="31" y="168" font-family="Inter" font-size="9.5" font-weight="700" fill="#fff" text-anchor="middle">P4</text>
+<text x="56" y="169" font-family="Inter" font-size="11" font-weight="600" fill="#1A3559">tZERO Initial DD ($10K)</text>
+<rect class="bar" x="508" y="158" width="102" height="14" rx="3" fill="url(#barCrit)"/>
+</g>
+<g class="row" data-phase="5">
+<rect class="row-hit" x="0" y="180" width="1100" height="30" fill="none" pointer-events="all"/>
+<rect x="14" y="186" width="34" height="18" rx="4" fill="#1F4E78"/>
+<text x="31" y="198" font-family="Inter" font-size="9.5" font-weight="700" fill="#fff" text-anchor="middle">P5</text>
+<text x="56" y="199" font-family="Inter" font-size="11" font-weight="600" fill="#1A3559">Tokenization & Transfer Agent</text>
+<rect class="bar" x="576" y="188" width="204" height="14" rx="3" fill="url(#barCrit)"/>
+</g>
+<g class="row" data-phase="6">
+<rect class="row-hit" x="0" y="210" width="1100" height="30" fill="none" pointer-events="all"/>
+<rect x="14" y="216" width="34" height="18" rx="4" fill="#1F4E78"/>
+<text x="31" y="228" font-family="Inter" font-size="9.5" font-weight="700" fill="#fff" text-anchor="middle">P6</text>
+<text x="56" y="229" font-family="Inter" font-size="11" font-weight="600" fill="#1A3559">Smart Contract Assessment ($7.5K)</text>
+<rect class="bar" x="746" y="218" width="136" height="14" rx="3" fill="url(#barCrit)"/>
+</g>
+<g class="row" data-phase="7">
+<rect class="row-hit" x="0" y="240" width="1100" height="30" fill="none" pointer-events="all"/>
+<rect x="14" y="246" width="34" height="18" rx="4" fill="#1F4E78"/>
+<text x="31" y="258" font-family="Inter" font-size="9.5" font-weight="700" fill="#fff" text-anchor="middle">P7</text>
+<text x="56" y="259" font-family="Inter" font-size="11" font-weight="600" fill="#1A3559">tZERO Final DD ($20K)</text>
+<rect class="bar" x="848" y="248" width="102" height="14" rx="3" fill="url(#barCrit)"/>
+</g>
+<g class="row" data-phase="8">
+<rect class="row-hit" x="0" y="270" width="1100" height="30" fill="none" pointer-events="all"/>
+<rect x="14" y="276" width="34" height="18" rx="4" fill="#1F4E78"/>
+<text x="31" y="288" font-family="Inter" font-size="9.5" font-weight="700" fill="#fff" text-anchor="middle">P8</text>
+<text x="56" y="289" font-family="Inter" font-size="11" font-weight="600" fill="#1A3559">SPBD Custody / TDAS (optional)</text>
+<rect class="bar" x="916" y="278" width="102" height="14" rx="3" fill="url(#barOpt)" fill-opacity="0.95" stroke="#7E3F12" stroke-width="1.5" stroke-dasharray="5,3"/>
+</g>
+<g class="row" data-phase="9">
+<rect class="row-hit" x="0" y="300" width="1100" height="30" fill="none" pointer-events="all"/>
+<rect x="14" y="306" width="34" height="18" rx="4" fill="#1F4E78"/>
+<text x="31" y="318" font-family="Inter" font-size="9.5" font-weight="700" fill="#fff" text-anchor="middle">P9</text>
+<text x="56" y="319" font-family="Inter" font-size="11" font-weight="600" fill="#1A3559">ATS Listing Onboarding</text>
+<rect class="bar" x="916" y="308" width="102" height="14" rx="3" fill="url(#barCrit)"/>
+</g>
+<g class="row" data-phase="10">
+<rect class="row-hit" x="0" y="330" width="1100" height="30" fill="none" pointer-events="all"/>
+<rect x="14" y="336" width="34" height="18" rx="4" fill="#1F4E78"/>
+<text x="31" y="348" font-family="Inter" font-size="9.5" font-weight="700" fill="#fff" text-anchor="middle">P10</text>
+<text x="56" y="349" font-family="Inter" font-size="11" font-weight="600" fill="#1A3559">Pre-Launch & Holder Onboarding</text>
+<rect class="bar" x="678" y="335" width="340" height="9" rx="2.5" fill="url(#barStd)"/>
+<rect class="bar" x="984" y="345" width="68" height="9" rx="2.5" fill="url(#barCrit)"/>
+</g>
+<g class="row" data-phase="11">
+<rect class="row-hit" x="0" y="360" width="1100" height="30" fill="none" pointer-events="all"/>
+<rect x="14" y="366" width="34" height="18" rx="4" fill="#1F4E78"/>
+<text x="31" y="378" font-family="Inter" font-size="9.5" font-weight="700" fill="#fff" text-anchor="middle">P11</text>
+<text x="56" y="379" font-family="Inter" font-size="11" font-weight="600" fill="#1A3559">Go-Live / Trading Launch</text>
+<rect class="bar" x="1052" y="368" width="34" height="14" rx="3" fill="url(#barCrit)"/>
+</g>
+<g class="row" data-phase="12">
+<rect class="row-hit" x="0" y="390" width="1100" height="30" fill="none" pointer-events="all"/>
+<rect x="14" y="396" width="34" height="18" rx="4" fill="#1F4E78"/>
+<text x="31" y="408" font-family="Inter" font-size="9.5" font-weight="700" fill="#fff" text-anchor="middle">P12</text>
+<text x="56" y="409" font-family="Inter" font-size="11" font-weight="600" fill="#1A3559">Ongoing Ops & Compliance</text>
+<line x1="1052" y1="405" x2="1076" y2="405" stroke="#2D7A4F" stroke-width="3" stroke-linecap="round" stroke-dasharray="1,5"/>
+<polygon points="1084,405 1074,399 1074,411" fill="#2D7A4F"/>
+</g>
+<g class="gate">
+<polygon points="304,62 316,75 304,88 292,75" fill="#fff"/>
+<polygon points="304,64 314,75 304,86 294,75" fill="#D4A017" stroke="#8C6A0E" stroke-width="0.75"/>
+<text x="304" y="78.5" font-family="Inter" font-size="9" font-weight="800" fill="#fff" text-anchor="middle">G1</text>
+</g>
+<g class="gate">
+<polygon points="610,152 622,165 610,178 598,165" fill="#fff"/>
+<polygon points="610,154 620,165 610,176 600,165" fill="#D4A017" stroke="#8C6A0E" stroke-width="0.75"/>
+<text x="610" y="168.5" font-family="Inter" font-size="9" font-weight="800" fill="#fff" text-anchor="middle">G2</text>
+</g>
+<g class="gate">
+<polygon points="950,242 962,255 950,268 938,255" fill="#fff"/>
+<polygon points="950,244 960,255 950,266 940,255" fill="#D4A017" stroke="#8C6A0E" stroke-width="0.75"/>
+<text x="950" y="258.5" font-family="Inter" font-size="9" font-weight="800" fill="#fff" text-anchor="middle">G3</text>
+</g>
+<g class="gate">
+<polygon points="1052,332 1064,345 1052,358 1040,345" fill="#fff"/>
+<polygon points="1052,334 1062,345 1052,356 1042,345" fill="#D4A017" stroke="#8C6A0E" stroke-width="0.75"/>
+<text x="1052" y="348.5" font-family="Inter" font-size="9" font-weight="800" fill="#fff" text-anchor="middle">G4</text>
+</g>
+<g class="launch">
+<circle cx="1072" cy="375" r="13" fill="#fff"/>
+<circle cx="1072" cy="375" r="11" fill="url(#barEmerald)" stroke="#1B4E33" stroke-width="0.75"/>
+<polygon transform="translate(1072,375)" points="0,-7 2,-2.2 7.2,-2.2 3,1 4.5,6 0,3.2 -4.5,6 -3,1 -7.2,-2.2 -2,-2.2" fill="#fff"/>
+</g>
+<rect x="270" y="55" width="816" height="360" fill="none" stroke="#D2DBE6" stroke-width="1.2" rx="6" pointer-events="none"/>
+<g class="cashout">
+<rect x="14" y="438" width="1072" height="92" fill="#FAFBFD" stroke="#E6ECF3" stroke-width="1" rx="8"/>
+<text x="32" y="464" font-family="Inter" font-size="10" font-weight="800" fill="#1F4E78" letter-spacing="0.18em">CASH-OUT</text>
+<text x="32" y="480" font-family="Inter" font-size="10" fill="#5B6B85">Major outlay milestones</text>
+<line x1="32" y1="488" x2="120" y2="488" stroke="#D4A017" stroke-width="2"/>
+<line x1="355.0" y1="415" x2="355.0" y2="438" stroke="#D64545" stroke-width="1" stroke-dasharray="2,3" opacity="0.55"/>
+<circle cx="355.0" cy="468" r="5" fill="#D64545" stroke="#fff" stroke-width="1.5"/>
+<text x="355.0" y="492" text-anchor="middle" font-family="Inter" font-size="10.5" font-weight="700" fill="#0E1830">Setup fees</text>
+<text x="355.0" y="508" text-anchor="middle" font-family="Inter" font-size="10" fill="#5B6B85">$32.5K - $200K+</text>
+<line x1="763.0" y1="415" x2="763.0" y2="438" stroke="#D64545" stroke-width="1" stroke-dasharray="2,3" opacity="0.55"/>
+<circle cx="763.0" cy="468" r="5" fill="#D64545" stroke="#fff" stroke-width="1.5"/>
+<text x="763.0" y="492" text-anchor="middle" font-family="Inter" font-size="10.5" font-weight="700" fill="#0E1830">SC Assessment</text>
+<text x="763.0" y="508" text-anchor="middle" font-family="Inter" font-size="10" fill="#5B6B85">$7,500</text>
+<line x1="933.0" y1="415" x2="933.0" y2="438" stroke="#D64545" stroke-width="1" stroke-dasharray="2,3" opacity="0.55"/>
+<circle cx="933.0" cy="468" r="5" fill="#D64545" stroke="#fff" stroke-width="1.5"/>
+<text x="933.0" y="492" text-anchor="middle" font-family="Inter" font-size="10.5" font-weight="700" fill="#0E1830">SPBD min capital</text>
+<text x="933.0" y="508" text-anchor="middle" font-family="Inter" font-size="10" fill="#5B6B85">$50K - $100K</text>
+<line x1="1069.0" y1="415" x2="1069.0" y2="438" stroke="#2D7A4F" stroke-width="1" stroke-dasharray="2,3" opacity="0.55"/>
+<circle cx="1069.0" cy="468" r="5" fill="#2D7A4F" stroke="#fff" stroke-width="1.5"/>
+<text x="1069.0" y="492" text-anchor="middle" font-family="Inter" font-size="10.5" font-weight="700" fill="#1B4E33">Launch</text>
+<text x="1069.0" y="508" text-anchor="middle" font-family="Inter" font-size="10" fill="#5B6B85">ongoing</text>
+</g>
+</svg>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-header"><h2><span class="num">02</span>Phases at a Glance</h2></div>
+    <div class="phases-grid" id="phasesGrid"></div>
+  </section>
+
+  <section>
+    <div class="section-header"><h2><span class="num">03</span>Critical Path · Risks · Levers</h2></div>
+    <div class="insights">
+      <div class="insight-card critical">
+        <h3>Critical Path</h3>
+        <p class="lead">Longest sequential chain that drives launch date</p>
+        <div class="path-chain">
+          1.4 Gate 1<span class="arrow">→</span>2.3 MSA<span class="arrow">→</span>3.12 §19 Legal Opinion<span class="arrow">→</span>3.17 DD submit<span class="arrow">→</span>4.3 Gate 2<span class="arrow">→</span>5.5 UAT<span class="arrow">→</span>6.2 SC Assessment<span class="arrow">→</span>6.3 Remediation<span class="arrow">→</span>7.6 Gate 3<span class="arrow">→</span>9.1 ATS config<span class="arrow">→</span>10.5 Gate 4<span class="arrow">→</span>11.2 Trading enabled
+        </div>
+      </div>
+      <div class="insight-card risks">
+        <h3>Top Schedule Risks</h3>
+        <ul class="insight-list">
+          <li><strong>Item 19 Legal Opinion (3.12)</strong> — longest single-task lead (~4 weeks). Engage securities counsel on Day 1 of Phase 3.</li>
+          <li><strong>Holder onboarding (10.1)</strong> — KYC/AML scales with holder count. Begin outreach when cap table reconciles in Phase 5.</li>
+          <li><strong>SC Assessment remediation (6.3)</strong> — each finding cycle adds ~1 week. Build in buffer.</li>
+        </ul>
+      </div>
+      <div class="insight-card levers">
+        <h3>Acceleration Levers</h3>
+        <ul class="insight-list">
+          <li><strong>Parallelize DD</strong> — run Items 1–18 while Item 19 is drafted (saves 1–2 weeks).</li>
+          <li><strong>Early holder outreach</strong> — start KYC at Week 5 for Starter-tier launches.</li>
+          <li><strong>Defer white-label</strong> — skip P9.2 on first launch; adopt post-proof.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-header"><h2><span class="num">04</span>tZERO 2026 Fee Snapshot</h2></div>
+    <div class="card fees-card">
+      <h3>Headline Fees Per Security</h3>
+      <p class="fees-sub">Sourced from tZERO Issuer Platform, Transfer Agent, and TDAS Clearing &amp; Custody fee schedules. Confirm exact amounts with tZERO at engagement.</p>
+      <div class="fees-grid">
+        <div class="fee-cell"><div class="fee-label">ATS Onboarding</div><div class="fee-amt">$20,000</div><div class="fee-note">per security · paid on Effective Date</div></div>
+        <div class="fee-cell"><div class="fee-label">Initial DD</div><div class="fee-amt">$10,000</div><div class="fee-note">preliminary issuer diligence</div></div>
+        <div class="fee-cell"><div class="fee-label">Final DD</div><div class="fee-amt">$20,000</div><div class="fee-note">KYC/KYB, mechanics, integration</div></div>
+        <div class="fee-cell"><div class="fee-label">Smart Contract Assessment</div><div class="fee-amt">$7,500</div><div class="fee-note">per contract reviewed</div></div>
+        <div class="fee-cell"><div class="fee-label">Tokenization + TA Setup</div><div class="fee-amt">$7.5K – $25K</div><div class="fee-note">Starter / Growth / Enterprise</div></div>
+        <div class="fee-cell"><div class="fee-label">Annual Compliance</div><div class="fee-amt">$20,000</div><div class="fee-note">per security · per year recurring</div></div>
+        <div class="fee-cell"><div class="fee-label">Liquidity Bundle Discount</div><div class="fee-amt">−30%</div><div class="fee-note">TA + ATS + SPBD on annual TA</div></div>
+        <div class="fee-cell"><div class="fee-label">Cessation of Trading</div><div class="fee-amt">$10,000</div><div class="fee-note">if withdrawing from ATS</div></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div><span class="src">Prime Ledger LLC · Office of the COO</span> &nbsp;·&nbsp; SOP v1.0 (May 2026)</div>
+    <div>Source: tZERO 2026 Issuer Platform · Transfer Agent · TDAS Clearing/Custody · DD Checklist · Supported Jurisdictions</div>
+  </footer>
+</div>
+
+<div class="drawer-backdrop" id="backdrop" onclick="closeDrawer()"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true">
+  <div class="drawer-header">
+    <button class="drawer-close" onclick="closeDrawer()" aria-label="Close">×</button>
+    <div class="drawer-eyebrow" id="drawerEyebrow">Phase</div>
+    <h2 id="drawerTitle"></h2>
+    <div class="gate-line" id="drawerGate"></div>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+</aside>
+
+<div id="tooltip" role="tooltip"></div>
+
+<script>
+const SOP = {"title": "tZERO Secondary Token Launch - Prime Ledger SOP", "subtitle": "Launchbay-Ready Process for Listing a Security on the tZERO ATS", "version": "v1.0 - May 2026", "roles": [["COO", "John Fichera - Executive sponsor and gate approver"], ["Issuer Lead", "Day-to-day Prime Ledger relationship owner for the issuer client"], ["Legal Counsel", "Securities counsel (internal or external) - drafts/reviews opinions, blue sky, resolutions"], ["Compliance Officer", "KYC/AML, accreditation, regulatory exemption validation, ongoing compliance"], ["Tokenization Lead", "Smart-contract development, on-chain configuration, registry integration"], ["Operations Manager", "Vendor coordination, document collection, Launchbay tracking, milestone management"], ["Finance / Controller", "Fee payment, invoicing, capital requirement funding, financial coordination"], ["Marketing & Comms Lead", "Investor-facing materials, PR, brand alignment, eblast and community"], ["Investor Relations", "Existing holder communications, cap-table migration, proxy/vote coordination"]], "phases": [{"number": 1, "name": "Origination & Strategic Fit", "gate": "GO/NO-GO: Internal qualification complete. Issuer is in scope, structure is fundable, and tZERO is the right ATS partner.", "tasks": [{"id": "1.1", "task": "Qualify the issuer opportunity", "subtasks": ["Confirm issuer type (corp, LLC, fund, RWA SPV) and security type (equity, debt, investment contract)", "Confirm security has been validly issued in a prior offering (secondary listing prerequisite)", "Confirm regulatory exemption used at original issuance (Reg D 506(b)/(c), Reg A+, Reg CF, Reg S)", "Document estimated holder count and project Starter / Growth / Enterprise tier", "Capture issuer's secondary-liquidity objectives and target launch date"], "owner": "Issuer Lead + COO", "dependency": "Lead intake from Sales / referral", "artifact": "Internal Opportunity Brief (Launchbay project shell created)", "duration": "1-3 days", "cost": "Internal", "notes": "Prime Ledger qualification before tZERO is engaged. Reject early if security is unregistered AND not freely tradable."}, {"id": "1.2", "task": "Confirm jurisdictional fit", "subtasks": ["Verify issuer jurisdiction is acceptable for tZERO ATS (US issuers preferred)", "Map investor target jurisdictions against tZERO Supported Jurisdictions list (50+ countries)", "Flag any non-US jurisdictions - reverse solicitation / client inquiry only outside US", "Identify any jurisdiction requiring additional local counsel"], "owner": "Compliance Officer + Legal Counsel", "dependency": "1.1", "artifact": "Jurisdictional Fit Memo", "duration": "2-3 days", "cost": "Internal + outside counsel time if needed", "notes": "Source: tZERO Securities Supported Jurisdictions (2026). All non-US jurisdictions are reverse solicitation only."}, {"id": "1.3", "task": "Confirm freely tradable status / restricted-status analysis", "subtasks": ["Determine whether shares are restricted (Rule 144 holding period analysis)", "Identify any lockups, ROFRs, drag-along / tag-along restrictions", "Document transfer restrictions that must be coded into the smart contract (accredited only, US only, etc.)"], "owner": "Legal Counsel", "dependency": "1.1", "artifact": "Tradability Memo + Transfer Restriction Matrix", "duration": "3-5 days", "cost": "Internal + outside counsel", "notes": "Feeds the Item 19 secondary trading legal opinion required by tZERO."}, {"id": "1.4", "task": "Internal GO/NO-GO Gate 1", "subtasks": ["Present Opportunity Brief, Jurisdictional Fit Memo, and Tradability Memo to COO", "Confirm Prime Ledger has capacity (capacity-plan check)", "Approve project budget envelope and assign internal team", "Set Launchbay milestones and target listing date"], "owner": "COO", "dependency": "1.1, 1.2, 1.3", "artifact": "Signed GO/NO-GO Memo (Gate 1)", "duration": "1 day", "cost": "Internal", "notes": "If NO-GO: document reason and close opportunity in Launchbay."}]}, {"number": 2, "name": "tZERO Engagement & Commercial Setup", "gate": "GO/NO-GO: Engagement letters executed with tZERO entities; Effective Date set; setup fees paid.", "tasks": [{"id": "2.1", "task": "Execute NDA with tZERO", "subtasks": ["Request and countersign tZERO Mutual NDA", "Confirm scope covers diligence materials and pricing"], "owner": "Legal Counsel + Issuer Lead", "dependency": "Phase 1 GO", "artifact": "Executed NDA", "duration": "2-3 days", "cost": "Internal", "notes": "Prerequisite to sharing offering materials and financials."}, {"id": "2.2", "task": "Select tZERO service bundle and confirm pricing", "subtasks": ["Bundle decision: TA only / TA + ATS / TA + SPBD / TA + ATS + SPBD (full bundle = 30% off annual TA)", "Decide white-label vs standard ATS environment ($30K setup + $2K/mo if white-label)", "Confirm tokenization tier: Starter (<=100, $7,500) / Growth (101-500, $12,500) / Enterprise (500+, $17.5-$25K)", "Confirm TA tier: Starter / Growth / Professional (501-2,000, $20K/yr) / Institutional", "Confirm SPBD custody AUC tier projection", "Lock fee schedule in Engagement Letter"], "owner": "COO + Finance", "dependency": "2.1", "artifact": "Approved Commercial Term Sheet", "duration": "5-10 days", "cost": "Internal", "notes": "Liquidity Bundle (TA + ATS + SPBD) unlocks 30% off annual TA subscription per tZERO TA Fee Schedule 2026."}, {"id": "2.3", "task": "Execute tZERO Engagement Letters / Master Services Agreement", "subtasks": ["Sign MSA with tZERO Securities, LLC (ATS + broker-dealer services)", "Sign agreement with tZERO Digital Asset Securities, LLC (SPBD custody, if applicable)", "Sign agreement with tZERO Transfer Services, LLC (transfer agent)", "Record Effective Date (drives fee payment timing)"], "owner": "Legal Counsel + COO", "dependency": "2.2", "artifact": "Fully executed tZERO agreements (MSA + entity addenda)", "duration": "5-15 days", "cost": "Internal + outside counsel", "notes": "Set-up Fees due on Effective Date."}, {"id": "2.4", "task": "Pay tZERO setup fees (due on Effective Date)", "subtasks": ["Secondary Market Technology Onboarding Fee: $20,000/security", "Secondary Trading Initial Due Diligence Fee: $10,000/security", "Tokenization + TA Onboarding (per tier $7.5K / $12.5K / $17.5-$25K)", "Transfer Agent Onboarding Package (per tier $12.5K / $15K / $20K)", "White-label Setup Fee if applicable: $30,000/security", "TDAS Clearing & Custody One-Time Setup (if SPBD/clearing used): $25,000", "Fund Minimum Capital Requirement if TDAS used: $100,000 ($50K tZERO Securities + $50K tZERO DAS)"], "owner": "Finance / Controller", "dependency": "2.3", "artifact": "Wire confirmations + tZERO receipt", "duration": "1-2 days", "cost": "$32,500 - $200,000+ depending on bundle/tiers", "notes": "All fee figures sourced from 2026 fee schedules. Confirm exact invoiced amount with tZERO."}, {"id": "2.5", "task": "Stand up Launchbay tracking & internal kickoff", "subtasks": ["Create Launchbay project with phases 1-12 from this SOP", "Assign owners, dependencies, and target dates", "Create shared diligence drop folder (Box/Drive)", "Schedule weekly internal status + bi-weekly tZERO sync", "Identify tZERO project contacts (relationship manager, diligence analyst, tech lead)"], "owner": "Operations Manager", "dependency": "2.3", "artifact": "Launchbay project board + meeting cadence", "duration": "1-2 days", "cost": "Internal", "notes": "Use weekly status reports for COO; flag risks early."}]}, {"number": 3, "name": "Due Diligence Package Assembly (tZERO DD Checklist Items 1-24)", "gate": "GO/NO-GO: All 24 items collected, indexed, and uploaded to tZERO DD portal.", "tasks": [{"id": "3.1", "task": "Offering materials (DD Item 1)", "subtasks": ["Collect draft/final offering memorandum, offering circular, registration statement, or PPM", "Collect all subscription agreements, SAFE agreements, applications, permits", "Collect all amendments to offering documents", "If unavailable: prepare description covering exemption, security type, credit profile, products in development, valuation, blockchain functionality (if non-tZERO tokenization), offering summary with anticipated demand"], "owner": "Legal Counsel + Issuer Lead", "dependency": "Phase 2 complete", "artifact": "Offering Materials binder (indexed)", "duration": "5-10 days", "cost": "Internal + outside counsel", "notes": "tZERO DD Checklist Item 1."}, {"id": "3.2", "task": "Service provider contact sheet (DD Item 2)", "subtasks": ["Contacts: transfer agent, placement agent, broker of record, escrow agent", "Contacts: technology providers, legal counsel, auditors, financial advisors", "Include issuer investor relations contact"], "owner": "Operations Manager", "dependency": "Phase 2 complete", "artifact": "Service Provider Contact Sheet", "duration": "1-2 days", "cost": "Internal", "notes": "DD Item 2."}, {"id": "3.3", "task": "Financial statements (DD Item 3)", "subtasks": ["Two most recent fiscal year financials (US GAAP or IFRS)", "All notes, auditor letters, and reports", "Most recent interim period financials", "Schedule of pending tax liabilities"], "owner": "Finance / Controller", "dependency": "Phase 2 complete", "artifact": "Audited financials + interim + tax liability schedule", "duration": "5-15 days", "cost": "Issuer-side (audit if needed)", "notes": "DD Item 3. Audit gaps are a common delay source - identify early."}, {"id": "3.4", "task": "Placement / underwriter agreements (DD Item 4)", "subtasks": ["Collect all placement agent / underwriter agreements with schedules and exhibits", "Confirm whether tZERO will be broker-of-record going forward (2% gross proceeds)"], "owner": "Legal Counsel", "dependency": "Phase 2 complete", "artifact": "Executed placement / underwriter agreements", "duration": "2-3 days", "cost": "Internal", "notes": "DD Item 4."}, {"id": "3.5", "task": "Sales agreements & prospectuses (DD Items 5-6)", "subtasks": ["Collect all forms of sales agreements (including SAFEs) used in offering", "Collect any prospectuses used in offering"], "owner": "Legal Counsel", "dependency": "Phase 2 complete", "artifact": "Sales agreement forms + prospectuses", "duration": "2-3 days", "cost": "Internal", "notes": "DD Items 5-6."}, {"id": "3.6", "task": "Entity formation documents (DD Items 7-10)", "subtasks": ["Certified Articles/Cert of Incorporation (with all amendments incl. name changes last 5 yrs) for issuer and each subsidiary", "Equivalent certified docs if LLC, non-corporate, or foreign entity", "Complete bylaws / operating agreement / LLC agreement (as amended)", "Written shareholder/member agreements + summaries of any oral agreements", "Good standing certificate within last 30 days for issuer and each subsidiary"], "owner": "Legal Counsel", "dependency": "Phase 2 complete", "artifact": "Corporate records binder", "duration": "5-10 days", "cost": "Internal + state filing fees", "notes": "DD Items 7-10."}, {"id": "3.7", "task": "Ownership and control documentation (DD Items 11-13)", "subtasks": ["Covered Entities organization chart (parents and subsidiaries)", "Description of any non-voting-equity control bases", "Beneficial ownership table - directors, senior officers, 5%+ holders", "Management and director biographies"], "owner": "Issuer Lead + Legal Counsel", "dependency": "Phase 2 complete", "artifact": "Org chart + cap table + bios", "duration": "3-5 days", "cost": "Internal", "notes": "DD Items 11-13."}, {"id": "3.8", "task": "Business and litigation disclosures (DD Items 14-15)", "subtasks": ["List of countries/states/jurisdictions where business is conducted + % revenue in each", "Summary of material pending and threatened litigation, regulatory enforcement actions", "Include actions against management and labor disputes"], "owner": "Legal Counsel + Compliance Officer", "dependency": "Phase 2 complete", "artifact": "Business footprint + litigation summary", "duration": "3-5 days", "cost": "Internal", "notes": "DD Items 14-15."}, {"id": "3.9", "task": "Asset-specific diligence (DD Item 16)", "subtasks": ["IP-backed: patents, trademarks, copyrights, license agreements", "Real-estate-backed: deeds, surveys, appraisals, title reports", "RWAs: provenance, valuation reports, custodian agreements", "All material agreements related to underlying assets"], "owner": "Issuer Lead + Legal Counsel", "dependency": "Phase 2 complete", "artifact": "Asset diligence package", "duration": "5-15 days", "cost": "Internal + 3rd-party experts", "notes": "DD Item 16. Critical for RWA / IP / Real Estate tokenizations."}, {"id": "3.10", "task": "Blue sky filings (DD Item 17)", "subtasks": ["Collect copies of all blue sky filings made", "Prepare summary of blue sky filings to be made for secondary trading"], "owner": "Legal Counsel", "dependency": "Phase 2 complete", "artifact": "Blue sky filings package + forward summary", "duration": "3-7 days", "cost": "Internal + state fees", "notes": "DD Item 17."}, {"id": "3.11", "task": "Legal opinion letters - issuance (DD Item 18)", "subtasks": ["Collect all legal opinion letters issued for original offering"], "owner": "Legal Counsel", "dependency": "Phase 2 complete", "artifact": "Issuance opinion letters", "duration": "2-5 days", "cost": "Internal", "notes": "DD Item 18."}, {"id": "3.12", "task": "SECONDARY TRADING LEGAL OPINION (DD Item 19) - CRITICAL PATH", "subtasks": ["Engage securities counsel to draft opinion in form satisfactory to tZERO", "Opinion must state: securities offered/sold in transaction exempt from registration under '33 Act", "Issuer had 'power and authority' to issue the security", "Each share was 'validly authorized', 'duly issued', 'fully paid', 'non-assessable'", "Shares are 'freely tradable' under US securities law", "Circulate draft to tZERO Legal for pre-clearance before finalization"], "owner": "Legal Counsel (Lead)", "dependency": "3.6, 3.11", "artifact": "Final Secondary Trading Legal Opinion", "duration": "10-20 days", "cost": "Outside counsel ($10K-$40K typical)", "notes": "tZERO DD Item 19. Single most important and longest-lead deliverable for secondary listing."}, {"id": "3.13", "task": "Board / shareholder resolutions (DD Item 20)", "subtasks": ["Adopt board resolutions approving secondary listing and ratifying all tZERO agreements", "Adopt shareholder/member resolutions if required by bylaws / operating agreement", "Include explicit approval of tokenization and TA transition"], "owner": "Legal Counsel + Issuer Lead", "dependency": "2.3", "artifact": "Certified resolutions", "duration": "5-10 days", "cost": "Internal", "notes": "DD Item 20."}, {"id": "3.14", "task": "Offering report and prior offerings summary (DD Items 21-22)", "subtasks": ["Offering report: commencement/closing dates, net proceeds, units sold, price(s) per unit (if tZERO not BoR/placement agent)", "Summary of any prior or concurrent securities offerings or material financings"], "owner": "Finance + Legal Counsel", "dependency": "Phase 2 complete", "artifact": "Offering report + prior offering summary", "duration": "3-5 days", "cost": "Internal", "notes": "DD Items 21-22."}, {"id": "3.15", "task": "Material contracts, leases, employment, equity plans (DD Item 23)", "subtasks": ["Material contracts and leases", "Mortgages, financing arrangements", "Contractual arrangements between issuer and management", "Employment agreements + stock option / equity incentive plans"], "owner": "Legal Counsel + Issuer Lead", "dependency": "Phase 2 complete", "artifact": "Material contracts binder", "duration": "5-10 days", "cost": "Internal", "notes": "DD Item 23."}, {"id": "3.16", "task": "Evidence of asset ownership (DD Item 24)", "subtasks": ["Evidence of ownership of all assets backing the security", "Third-party expert reports / appraisals where applicable"], "owner": "Issuer Lead + Legal Counsel", "dependency": "3.9", "artifact": "Ownership evidence package", "duration": "5-10 days", "cost": "Internal + 3rd-party appraisers", "notes": "DD Item 24."}, {"id": "3.17", "task": "Index, package, and submit to tZERO DD portal", "subtasks": ["Build master index aligning each upload to DD Item # 1-24", "Upload all materials to tZERO secure DD portal", "Confirm tZERO acknowledgement of complete package", "Schedule DD walkthrough call with tZERO diligence team"], "owner": "Operations Manager + Legal Counsel", "dependency": "3.1-3.16", "artifact": "Master DD Index + tZERO submission confirmation", "duration": "2-3 days", "cost": "Internal", "notes": "tZERO reserves right to request additional information per DD Checklist footer."}]}, {"number": 4, "name": "tZERO Secondary Trading Initial Due Diligence ($10K)", "gate": "GO/NO-GO: tZERO Initial DD report complete with no blocking findings.", "tasks": [{"id": "4.1", "task": "Support tZERO Initial DD review", "subtasks": ["Respond to tZERO follow-up requests within 48 hours", "Provide additional issuer-info and regulatory-compliance-posture clarifications", "Confirm security and ownership structure with tZERO analyst", "Support tZERO review of offering materials and disclosures"], "owner": "Issuer Lead + Legal Counsel", "dependency": "3.17", "artifact": "Tracker of tZERO requests + responses", "duration": "10-20 days", "cost": "$10,000 (paid Phase 2)", "notes": "tZERO scope per Issuer Platform Fee Schedule: preliminary issuer diligence, security evaluation, regulatory compliance posture, security/ownership structure, authorization, initial review of offering materials."}, {"id": "4.2", "task": "Resolve Initial DD findings", "subtasks": ["Track every tZERO finding in Launchbay", "Assign owner and target close date to each", "Close out all blocking items before requesting Final DD start"], "owner": "Operations Manager", "dependency": "4.1", "artifact": "Findings remediation log", "duration": "5-15 days", "cost": "Variable", "notes": "Non-blocking findings can be tracked to Phase 7 close."}, {"id": "4.3", "task": "Initial DD GO/NO-GO Gate 2", "subtasks": ["Review tZERO Initial DD memo with COO", "Approve continuation to tokenization phase", "Adjust budget and timeline if scope changed"], "owner": "COO", "dependency": "4.2", "artifact": "Signed Gate 2 memo", "duration": "1 day", "cost": "Internal", "notes": "If NO-GO: pause tokenization spend."}]}, {"number": 5, "name": "Tokenization & Transfer Agent Setup", "gate": "GO/NO-GO: Smart contract deployed to staging; cap table loaded; investor portal configured.", "tasks": [{"id": "5.1", "task": "Smart contract structuring", "subtasks": ["Select chain (per tZERO supported chains - confirm with tZERO tech)", "Define token standard and compliance hooks (transfer, accreditation, jurisdiction gating)", "Define corporate-action behavior (splits, dividends, restructuring)", "Document smart-contract spec for tZERO review"], "owner": "Tokenization Lead + Legal Counsel", "dependency": "4.3", "artifact": "Smart Contract Specification", "duration": "10-15 days", "cost": "Internal", "notes": "If using non-tZERO tokenization provider, additional blockchain-functionality disclosure required per DD Item 1(f)."}, {"id": "5.2", "task": "Cap table migration", "subtasks": ["Reconcile current cap table with transfer agent of record", "Map existing holders to tZERO investor accounts", "Identify any holders not yet KYC'd", "Migrate cap table to tZERO Transfer Services registry", "Verify totals tie to issued and outstanding shares"], "owner": "Operations Manager + Investor Relations", "dependency": "5.1", "artifact": "Migrated cap table in tZERO TA registry", "duration": "10-20 days", "cost": "Included in TA Onboarding fee", "notes": "tZERO is NOT a DTCC/DTC member; settlement is on-chain via tZERO blockchain + SPBD custody."}, {"id": "5.3", "task": "Investor portal & white-label configuration", "subtasks": ["Configure investor portal branding (white-label if applicable)", "Set up issuer-facing dashboard for holder management", "Configure investor communications templates", "API connection setup if integrating with Prime Ledger / issuer systems"], "owner": "Tokenization Lead + Marketing & Comms Lead", "dependency": "5.2", "artifact": "Live staging portal + branding sign-off", "duration": "5-10 days", "cost": "Included in TA Onboarding fee", "notes": "White-label adds $30K setup + $2K/mo for secondary trading environment."}, {"id": "5.4", "task": "Configure basic compliance & transfer restrictions", "subtasks": ["Code in jurisdiction allow/deny lists", "Code in accreditation gating (if Reg D 506(c))", "Code in lockup and Rule 144 holding-period enforcement", "Code in any ROFR / drag-along / tag-along enforcement"], "owner": "Tokenization Lead + Compliance Officer + Legal Counsel", "dependency": "5.1, 1.3", "artifact": "Compliance Rules Engine Configuration", "duration": "5-10 days", "cost": "Included in TA Onboarding fee", "notes": "Pulled directly from Transfer Restriction Matrix (Task 1.3)."}, {"id": "5.5", "task": "Deploy to staging and internal UAT", "subtasks": ["Deploy smart contract to staging", "Run end-to-end test trades, transfers, corporate actions", "Test compliance rules engine against edge cases", "Sign off on staging by Prime Ledger and issuer"], "owner": "Tokenization Lead + Operations Manager", "dependency": "5.1-5.4", "artifact": "UAT test results + sign-off", "duration": "5-10 days", "cost": "Internal", "notes": "Required before tZERO Smart Contract Assessment in Phase 6."}]}, {"number": 6, "name": "Smart Contract Assessment ($7,500/contract)", "gate": "GO/NO-GO: tZERO Smart Contract Assessment passed; remediation complete.", "tasks": [{"id": "6.1", "task": "Submit smart contract for tZERO assessment", "subtasks": ["Package contract source, spec, test results", "Submit to tZERO technical review team", "Confirm $7,500 assessment fee paid (per contract)"], "owner": "Tokenization Lead", "dependency": "5.5", "artifact": "Submission confirmation", "duration": "1-2 days", "cost": "$7,500/contract", "notes": "Source: tZERO Issuer Platform Fee Schedule 2026."}, {"id": "6.2", "task": "Support tZERO Smart Contract Assessment", "subtasks": ["Respond to tZERO technical reviewer questions", "Provide additional documentation on token logic and compliance features", "Walk through functional behavior with tZERO tech team"], "owner": "Tokenization Lead", "dependency": "6.1", "artifact": "Assessment Q&A log", "duration": "10-20 days", "cost": "Internal", "notes": "tZERO scope: technical review of token logic, compliance features, functional behavior."}, {"id": "6.3", "task": "Remediate findings and re-test", "subtasks": ["Address all tZERO findings", "Re-deploy to staging and re-run UAT", "Re-submit for confirmation"], "owner": "Tokenization Lead", "dependency": "6.2", "artifact": "Remediation report + re-test results", "duration": "5-15 days", "cost": "Internal (additional $7,500 only if material re-assessment required)", "notes": "Build remediation time into project timeline."}]}, {"number": 7, "name": "tZERO Secondary Trading Final Due Diligence ($20K)", "gate": "GO/NO-GO: tZERO Final DD complete; all clearance conditions satisfied.", "tasks": [{"id": "7.1", "task": "Coordinate Final DD scope with tZERO", "subtasks": ["Confirm Final DD covers: issuer KYC/KYB/AML, transfer agent and custody mechanics, settlement and lifecycle workflows, disclosure and documentation verification, platform integration", "Confirm $20K Final DD fee invoice"], "owner": "Issuer Lead", "dependency": "6.3", "artifact": "Final DD scope confirmation", "duration": "2-3 days", "cost": "$20,000/security (paid Phase 2)", "notes": "Source: tZERO Issuer Platform Fee Schedule 2026."}, {"id": "7.2", "task": "Issuer KYC/KYB/AML", "subtasks": ["Complete tZERO entity KYB on the issuer ($25/entity)", "Complete individual KYC on directors and 5%+ beneficial owners ($2.50/individual)", "Run accreditation/qualified-purchaser checks on principals if required"], "owner": "Compliance Officer", "dependency": "7.1", "artifact": "Completed KYC/KYB packages", "duration": "5-10 days", "cost": "Per-investor rates per tZERO fee schedules", "notes": "Use On-Chain Pass ($5 each) if issuing soulbound credentials."}, {"id": "7.3", "task": "Confirm transfer agent and custody mechanics", "subtasks": ["Confirm registry workflows with tZERO Transfer Services", "Confirm SPBD custody setup with tZERO Digital Asset Securities (if applicable)", "Walk through end-to-end transfer, settlement, and corporate-action flows"], "owner": "Operations Manager + Tokenization Lead", "dependency": "7.1", "artifact": "Mechanics walkthrough memo", "duration": "5-10 days", "cost": "Internal", "notes": "Settlement is on-chain via tZERO blockchain infrastructure; not DTCC/DTC."}, {"id": "7.4", "task": "Disclosure & documentation verification", "subtasks": ["Verify all disclosures align with secondary trading requirements", "Confirm investor-facing disclosures finalized", "Confirm ongoing reporting cadence and templates"], "owner": "Legal Counsel + Compliance Officer", "dependency": "7.1", "artifact": "Disclosure verification memo", "duration": "5-10 days", "cost": "Internal", "notes": ""}, {"id": "7.5", "task": "Platform integration testing", "subtasks": ["End-to-end test ATS listing in tZERO sandbox", "Test continuous trading and auction facility (if using auction)", "Test order types, settlement, and reporting", "Confirm white-label integration if applicable"], "owner": "Tokenization Lead", "dependency": "7.1", "artifact": "Integration test results", "duration": "5-10 days", "cost": "Internal", "notes": "tZERO ATS supports continuous CLOB, auction facility, block trades, corporate debt."}, {"id": "7.6", "task": "Final DD GO/NO-GO Gate 3", "subtasks": ["Review tZERO Final DD memo with COO", "Confirm all clearance conditions met", "Authorize ATS listing"], "owner": "COO", "dependency": "7.2-7.5", "artifact": "Signed Gate 3 memo", "duration": "1 day", "cost": "Internal", "notes": "Last gate before listing."}]}, {"number": 8, "name": "SPBD Custody & Clearing Onboarding (if applicable)", "gate": "GO/NO-GO: SPBD custody account live and funded; clearing connections tested.", "tasks": [{"id": "8.1", "task": "Open SPBD custody account with tZERO Digital Asset Securities", "subtasks": ["Complete account-opening paperwork", "Fund minimum capital requirement ($50,000 to tZERO DAS)", "Configure on-chain wallet and key management with tZERO SPBD"], "owner": "Finance + Operations Manager", "dependency": "7.6", "artifact": "Open SPBD account confirmation", "duration": "5-10 days", "cost": "$50,000 min capital + tiered custody fees (35/25/20/10 bps; $2,500 min/mo)", "notes": "Skip phase if not using SPBD custody."}, {"id": "8.2", "task": "Open correspondent clearing (TDAS) if used", "subtasks": ["Sign TDAS Correspondent Clearing & Custody addendum", "Confirm $25,000 setup fee paid (split $12.5K + $12.5K)", "Fund $100,000 minimum capital ($50K + $50K split)", "Confirm $15,000/mo platform minimum budget"], "owner": "Finance + Operations Manager", "dependency": "7.6", "artifact": "Executed TDAS addendum + funding confirmations", "duration": "5-15 days", "cost": "$25K setup + $100K min capital + $15K/mo minimum", "notes": "Only if Prime Ledger or issuer uses tZERO for correspondent clearing. Per-side clearing 4-5 bps tiered."}, {"id": "8.3", "task": "Test clearing & custody operations", "subtasks": ["Test deposits and withdrawals", "Test wire (in $15, out $30) and ACH (in free, out $5)", "Confirm cash management and regulatory pass-through flows"], "owner": "Operations Manager", "dependency": "8.1, 8.2", "artifact": "Operations test log", "duration": "3-5 days", "cost": "Per-transaction fees per TDAS schedule", "notes": ""}]}, {"number": 9, "name": "ATS Listing Technical Onboarding", "gate": "GO/NO-GO: Security configured on ATS and ready to enable trading.", "tasks": [{"id": "9.1", "task": "Complete ATS technical onboarding", "subtasks": ["Confirm $20K Secondary Market Technology Onboarding Fee paid (Phase 2)", "Configure security on ATS", "Configure trading parameters: tick size, lot size, trading hours", "Decide between continuous CLOB and auction facility (or both)", "Confirm 24/7 order entry / extended hours posture"], "owner": "Tokenization Lead + Operations Manager", "dependency": "Phase 8 complete (or skipped)", "artifact": "ATS configuration sheet", "duration": "5-10 days", "cost": "$20,000 (paid Phase 2)", "notes": "tZERO ATS supports continuous trading, auction facility, corporate debt, block trades."}, {"id": "9.2", "task": "White-label environment setup (if applicable)", "subtasks": ["Apply Prime Ledger / issuer branding", "Configure custom domain and SSO", "QA branded environment"], "owner": "Tokenization Lead + Marketing & Comms Lead", "dependency": "9.1", "artifact": "Live white-label staging environment", "duration": "5-10 days", "cost": "$30,000 setup + $2,000/mo", "notes": "Skip if standard tZERO ATS environment."}, {"id": "9.3", "task": "Final integration regression test", "subtasks": ["Run pre-launch checklist with tZERO", "Verify order routing, smart-order-router behavior, market data feeds", "Verify reporting, blue-sheet readiness, surveillance hooks"], "owner": "Tokenization Lead", "dependency": "9.1", "artifact": "Pre-launch regression report", "duration": "3-5 days", "cost": "Internal", "notes": ""}]}, {"number": 10, "name": "Pre-Launch Readiness & Investor Onboarding", "gate": "GO/NO-GO: Existing holders onboarded; marketing assets approved; launch comms ready.", "tasks": [{"id": "10.1", "task": "Onboard existing holders to tZERO", "subtasks": ["Send migration comms to existing holders (IR-drafted, Legal-approved)", "Run KYC/AML on each holder ($2.50 individual / $25 entity)", "Run accreditation verification where required ($59 individual; $299 qualified purchaser)", "Issue On-Chain Pass credentials if used ($5 each)", "Track onboarding completion in Launchbay"], "owner": "Investor Relations + Compliance Officer", "dependency": "Phase 9 complete", "artifact": "Holder onboarding dashboard", "duration": "10-30 days (parallel)", "cost": "Per-investor fees per tZERO schedules", "notes": "Largest variable on launch date. Begin holder outreach as soon as Phase 5 complete."}, {"id": "10.2", "task": "Investor-facing materials and disclosures", "subtasks": ["Finalize investor disclosure document set", "Build FAQ, support runbook, and investor help-desk scripts", "Marketing & Comms: prepare announcement, eblast, social/PR plan", "Brand & Comms review against Prime Ledger and issuer brand guidelines"], "owner": "Marketing & Comms Lead + Legal Counsel", "dependency": "Phase 9 complete", "artifact": "Approved investor pack + launch comms plan", "duration": "10-15 days", "cost": "Internal (+ outside PR if used)", "notes": "All marketing copy reviewed by Legal/Compliance before publication."}, {"id": "10.3", "task": "Final blue sky / state notice filings", "subtasks": ["File any remaining blue sky notices required for secondary trading", "Confirm CRD/IARD touchpoints if any"], "owner": "Legal Counsel", "dependency": "Phase 9 complete", "artifact": "Filed notices", "duration": "5-15 days", "cost": "State filing fees", "notes": ""}, {"id": "10.4", "task": "Internal training & support readiness", "subtasks": ["Train internal CS, sales, and ops on the security and the listing", "Train issuer's IR team on tZERO portal and reporting", "Confirm escalation paths to tZERO support"], "owner": "Operations Manager", "dependency": "Phase 9 complete", "artifact": "Training records + support runbook", "duration": "3-5 days", "cost": "Internal", "notes": ""}, {"id": "10.5", "task": "Launch Readiness GO/NO-GO Gate 4", "subtasks": ["Confirm minimum-viable holder onboarding threshold met", "Confirm all marketing assets approved", "Confirm production smart contract and ATS configuration stable", "Confirm tZERO clearance to enable trading", "COO sign-off on launch date"], "owner": "COO", "dependency": "10.1-10.4", "artifact": "Signed Gate 4 / Launch Approval", "duration": "1 day", "cost": "Internal", "notes": "Last gate before trading enabled."}]}, {"number": 11, "name": "Go-Live / Trading Launch", "gate": "GO/NO-GO: First trades execute and settle successfully; launch comms shipped.", "tasks": [{"id": "11.1", "task": "Production deployment of smart contract", "subtasks": ["Deploy production smart contract to mainnet", "Migrate cap table from staging to production", "Confirm holder accounts mapped"], "owner": "Tokenization Lead", "dependency": "10.5", "artifact": "Production deployment confirmation", "duration": "1 day", "cost": "Internal + gas", "notes": "Coordinate with tZERO Operations."}, {"id": "11.2", "task": "Enable secondary trading on tZERO ATS", "subtasks": ["tZERO enables the security for continuous trading and/or auction", "Confirm first quote / first auction window", "Monitor opening trades"], "owner": "Operations Manager + Tokenization Lead", "dependency": "11.1", "artifact": "Live trading confirmation", "duration": "1 day", "cost": "Internal", "notes": ""}, {"id": "11.3", "task": "Launch communications", "subtasks": ["Send investor announcement / eblast", "Publish PR and social", "Issuer IR posts on issuer channels", "Internal Slack / team announcement"], "owner": "Marketing & Comms Lead", "dependency": "11.2", "artifact": "Launch comms log", "duration": "1 day", "cost": "Internal + PR vendor", "notes": ""}, {"id": "11.4", "task": "Day-1 monitoring war room", "subtasks": ["Stand up war room for first 24-48 hours", "Monitor trading, settlement, support tickets, compliance signals", "Triage any issues with tZERO support"], "owner": "Operations Manager + Tokenization Lead + Compliance Officer", "dependency": "11.2", "artifact": "Day-1 incident log", "duration": "1-2 days", "cost": "Internal", "notes": "Escalate per tZERO support runbook."}]}, {"number": 12, "name": "Post-Launch Operations & Ongoing Compliance", "gate": "Steady state - recurring operations and renewals tracked in Launchbay as a parent program.", "tasks": [{"id": "12.1", "task": "Monthly fees and invoice management", "subtasks": ["Primary Issuance Monthly Maintenance: $2,000/sec/mo ($2,500 white-label) if still in primary phase", "Secondary Trading White-Label Monthly: $2,000/sec/mo - if white-label ATS", "TDAS Monthly Platform Minimum: $15,000 (waived above threshold)", "SPBD Custody: AUC-tiered + $2,500 min/mo", "Per-transaction (wires, ACH, custom reporting) - track per occurrence", "Reconcile tZERO invoices monthly"], "owner": "Finance / Controller", "dependency": "Phase 11 complete", "artifact": "Monthly invoice reconciliation", "duration": "Recurring monthly", "cost": "Recurring per fee schedules", "notes": "Set Launchbay recurring task."}, {"id": "12.2", "task": "Annual Compliance Fee ($20K/security/year)", "subtasks": ["Budget and pay annual compliance fee", "Coordinate with tZERO on annual regulatory reporting cadence", "Update disclosures as required"], "owner": "Compliance Officer + Finance", "dependency": "Phase 11 complete", "artifact": "Annual compliance pack", "duration": "Recurring annual", "cost": "$20,000/security/year", "notes": "Source: tZERO Issuer Platform Fee Schedule 2026."}, {"id": "12.3", "task": "Annual Transfer Agent Subscription renewal", "subtasks": ["Renew TA subscription by tier ($5K Starter / $10K Growth / $20K Professional / Custom Institutional)", "Confirm Liquidity Bundle discount applied (TA + ATS = 10%, TA + SPBD = 20%, TA + ATS + SPBD = 30%)"], "owner": "Finance / Controller", "dependency": "Phase 11 complete", "artifact": "Renewed TA subscription invoice", "duration": "Recurring annual", "cost": "Tier-based annual", "notes": "Source: tZERO Transfer Agent Fee Schedule 2026."}, {"id": "12.4", "task": "Corporate actions and shareholder votes", "subtasks": ["Coordinate splits / restructurings with tZERO TA ($1,000-$2,000/event)", "Process distributions ($1-$3/holder)", "Administer proxy / shareholder votes ($1,500-$3,000/event)", "Update smart contract / registry as needed"], "owner": "Investor Relations + Operations Manager", "dependency": "As they arise", "artifact": "Corporate action records", "duration": "Per event", "cost": "Per-event per TA schedule", "notes": "Use Voatz integration where applicable for proxy voting."}, {"id": "12.5", "task": "Ongoing investor servicing", "subtasks": ["Process new holder KYC/AML/accreditation", "Handle investor inquiries (Tier 1 PL, Tier 2 tZERO)", "Off-platform / manual transfers (free per TA schedule)"], "owner": "Investor Relations + Compliance Officer", "dependency": "Phase 11 complete", "artifact": "Support ticket records", "duration": "Continuous", "cost": "Per-investor compliance fees", "notes": ""}, {"id": "12.6", "task": "Quarterly business review with tZERO", "subtasks": ["Schedule QBRs with tZERO relationship manager", "Review trading volume, AUC, holder count, fees", "Identify upsell / expansion (additional securities, derivatives via DCM/DCO when live)", "Update strategic plan"], "owner": "COO + Issuer Lead", "dependency": "Phase 11 complete", "artifact": "QBR notes + action items", "duration": "Recurring quarterly", "cost": "Internal", "notes": "Track for renewal leverage and pricing negotiation."}, {"id": "12.7", "task": "Cessation / withdrawal protocol (contingent)", "subtasks": ["If issuer chooses to leave tZERO ATS: $10,000 cessation fee per security", "Plan transition to alternative platform", "Coordinate cap table migration out", "Communicate with holders"], "owner": "COO + Legal Counsel", "dependency": "On notice", "artifact": "Withdrawal plan", "duration": "30-60 days", "cost": "$10,000 + transition costs", "notes": "Source: tZERO Issuer Platform Fee Schedule 2026."}]}], "cost_one_time": [["Secondary Market Technology Onboarding (ATS Listing)", "$20,000/security"], ["Secondary Trading - Initial Due Diligence", "$10,000/security"], ["Secondary Trading - Final Due Diligence", "$20,000/security"], ["Smart Contract Assessment", "$7,500/contract"], ["Tokenization + TA Onboarding (Issuer Platform schedule)", "$7,500 / $12,500 / $17,500-$25,000 (tier)"], ["Transfer Agent Onboarding Package (TA schedule)", "$12,500 / $15,000 / $20,000 (tier)"], ["Secondary Trading White-label Setup (optional)", "$30,000/security"], ["TDAS Clearing & Custody Setup (optional)", "$25,000 ($12.5K + $12.5K split)"], ["Minimum Capital Requirement (TDAS, if used)", "$100,000 ($50K + $50K split)"]], "cost_recurring": [["Primary Issuance Monthly Maintenance", "$2,000/security/mo ($2,500 white-label)"], ["Secondary Trading White-label Monthly", "$2,000/security/mo"], ["Secondary Trading Annual Compliance", "$20,000/security/year"], ["Transfer Agent Annual Subscription", "$5,000 / $10,000 / $20,000 / Custom (tier)"], ["TDAS Monthly Platform Minimum", "$15,000/mo (waived above threshold)"], ["SPBD Custody Minimum", "$2,500/mo (AUC-tiered: 35 / 25 / 20 / 10 bps)"], ["Broker-of-Record Fee (any new primary)", "2% of gross proceeds"], ["Placement Fee (tZERO-sourced investors)", "1-4% tiered"], ["Per Clearing Side (TDAS)", "4.0-5.0 bps tiered by monthly notional"], ["Cessation of Trading", "$10,000/security"]], "cost_per_investor": [["KYC/AML - Individual", "$2.50"], ["KYB/AML - Entity", "$25.00"], ["Accreditation Verification - Individual", "$59.00"], ["Qualified Purchaser / Client", "$299.00"], ["On-Chain Pass (Soulbound Token)", "$5.00 additional"]], "liquidity_bundle": [["TA + ATS Listing", "10% off annual TA subscription"], ["TA + SPBD Custody", "20% off annual TA subscription"], ["TA + ATS + SPBD Custody", "30% off annual TA subscription"]]};
+
+const cardClasses = {
+  1:'critical', 2:'critical', 3:'critical', 4:'critical', 5:'critical',
+  6:'critical', 7:'critical', 8:'optional', 9:'critical',
+  10:'critical', 11:'launch', 12:''
+};
+
+(function() {
+  const grid = document.getElementById('phasesGrid');
+  SOP.phases.forEach(p => {
+    const card = document.createElement('div');
+    card.className = 'phase-card ' + (cardClasses[p.number] || '');
+    card.onclick = () => openDrawer(p.number);
+    const taskCount = p.tasks.length;
+    const subCount = p.tasks.reduce((s,t) => s + t.subtasks.length, 0);
+    card.innerHTML =
+      '<div class="phase-num">PHASE ' + String(p.number).padStart(2,'0') + '</div>' +
+      '<h4>' + p.name + '</h4>' +
+      '<div class="phase-meta">' +
+        '<span class="chip">' + taskCount + ' tasks</span>' +
+        '<span class="chip">' + subCount + ' subtasks</span>' +
+      '</div>' +
+      '<div class="phase-gate"><strong>Gate:</strong> ' + p.gate.replace('GO/NO-GO: ','') + '</div>';
+    grid.appendChild(card);
+  });
+})();
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function openDrawer(phaseNumber) {
+  const phase = SOP.phases.find(p => p.number === phaseNumber);
+  if (!phase) return;
+  document.getElementById('drawerEyebrow').textContent = 'Phase ' + phase.number + ' of 12';
+  document.getElementById('drawerTitle').textContent = phase.name;
+  document.getElementById('drawerGate').innerHTML = '<strong style="color:var(--gold);">Gate: </strong>' + escapeHtml(phase.gate.replace('GO/NO-GO: ',''));
+
+  const body = document.getElementById('drawerBody');
+  body.innerHTML = phase.tasks.map(t => {
+    const subs = t.subtasks.map(s => '<li>' + escapeHtml(s) + '</li>').join('');
+    const notes = t.notes ? '<div class="task-notes"><strong>Note:</strong> ' + escapeHtml(t.notes) + '</div>' : '';
+    return '<div class="task-item">' +
+      '<div class="task-head">' +
+        '<span class="task-id">' + t.id + '</span>' +
+        '<h3 class="task-title">' + escapeHtml(t.task) + '</h3>' +
+      '</div>' +
+      '<div class="task-meta">' +
+        '<span class="meta-item">' + escapeHtml(t.owner) + '</span>' +
+        '<span class="meta-item dur">' + escapeHtml(t.duration) + '</span>' +
+        '<span class="meta-item cost">' + escapeHtml(t.cost) + '</span>' +
+      '</div>' +
+      '<ul class="task-sub">' + subs + '</ul>' +
+      '<div class="task-artifact"><strong>Output:</strong> ' + escapeHtml(t.artifact) + '</div>' +
+      '<div class="task-artifact"><strong>Depends on:</strong> ' + escapeHtml(t.dependency) + '</div>' +
+      notes +
+    '</div>';
+  }).join('');
+
+  document.getElementById('drawer').classList.add('open');
+  document.getElementById('backdrop').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeDrawer() {
+  document.getElementById('drawer').classList.remove('open');
+  document.getElementById('backdrop').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); });
+
+const tooltip = document.getElementById('tooltip');
+const phaseInfo = {
+  1: { tasks: '1.1–1.4', desc: 'Qualify, jurisdictional fit, tradability, internal Gate 1', duration: '~1 week' },
+  2: { tasks: '2.1–2.5', desc: 'NDA, MSA, setup fees, Launchbay kickoff', duration: '2 weeks' },
+  3: { tasks: '3.1–3.17', desc: 'All 24 DD items + Item 19 Legal Opinion (critical)', duration: '4 weeks' },
+  4: { tasks: '4.1–4.3', desc: 'tZERO Initial DD ($10K) + Gate 2', duration: '3 weeks' },
+  5: { tasks: '5.1–5.5', desc: 'Smart contract spec, cap table migration, UAT', duration: '5 weeks' },
+  6: { tasks: '6.1–6.3', desc: 'tZERO Smart Contract Assessment ($7.5K) + remediation', duration: '3–4 weeks' },
+  7: { tasks: '7.1–7.6', desc: 'Final DD ($20K), KYC/KYB, mechanics, Gate 3', duration: '3 weeks' },
+  8: { tasks: '8.1–8.3', desc: 'SPBD custody / TDAS clearing (optional)', duration: '2 weeks' },
+  9: { tasks: '9.1–9.3', desc: 'ATS technical onboarding ($20K paid)', duration: '2 weeks' },
+  10: { tasks: '10.1–10.5', desc: 'Holder onboarding (parallel from W13), materials, Gate 4', duration: '2 wks + parallel' },
+  11: { tasks: '11.1–11.4', desc: 'Production deploy, enable trading, comms, war room', duration: '1 week' },
+  12: { tasks: '12.1–12.7', desc: 'Ongoing monthly/annual ops, compliance, QBRs', duration: 'Recurring' }
+};
+
+document.querySelectorAll('svg.gantt .row').forEach(row => {
+  const num = parseInt(row.getAttribute('data-phase'));
+  if (!num) return;
+  const info = phaseInfo[num];
+  const phaseObj = SOP.phases.find(p => p.number === num);
+  row.addEventListener('mousemove', e => {
+    tooltip.innerHTML =
+      '<div class="tt-title">Phase ' + num + ': ' + phaseObj.name + '</div>' +
+      '<div>' + info.desc + '</div>' +
+      '<div class="tt-meta">' + info.tasks + ' · ' + info.duration + '</div>';
+    tooltip.classList.add('show');
+    let x = e.clientX + 14, y = e.clientY + 14;
+    const w = tooltip.offsetWidth, h = tooltip.offsetHeight;
+    if (x + w > window.innerWidth - 12) x = e.clientX - w - 14;
+    if (y + h > window.innerHeight - 12) y = e.clientY - h - 14;
+    tooltip.style.left = x + 'px';
+    tooltip.style.top = y + 'px';
+  });
+  row.addEventListener('mouseleave', () => tooltip.classList.remove('show'));
+  row.addEventListener('click', () => openDrawer(num));
+});
+</script>
+</body>
+</html>
